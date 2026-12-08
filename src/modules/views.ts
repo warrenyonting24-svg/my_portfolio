@@ -61,6 +61,13 @@ function renderProjectRow(project: ProjectItem, index: number): string {
               </button>`
             : ""
         }
+        ${
+          project.id === "trabaholink"
+            ? `<a href="https://trabaholink.test/" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                <span class="t-label-lg">Visit Site</span>
+              </a>`
+            : ""
+        }
       </div>
     </div>`;
 
