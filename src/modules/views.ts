@@ -292,8 +292,8 @@ export function renderHomeView(main: HTMLElement): void {
             </div>
             <div style="display:grid;gap:6px;">
               <p class="t-label-sm text-muted" style="text-transform:uppercase;margin:0;">Experience &amp; Certification</p>
-              <p class="t-title-md">Padada LGU (SHS OJT)</p>
-              <p class="t-body-md text-muted">TESDA NC II · SHS Academic Awards</p>
+              <p class="t-title-md">Padada LGU · Encoder (SHS OJT, 2023)</p>
+              <p class="t-body-md text-muted">Computer Systems Servicing (CSS) NC II · With Honors (SHS)</p>
             </div>
           </div>
 
@@ -669,8 +669,8 @@ export function renderResumeView(main: HTMLElement): void {
                 <span class="resume-side-rule" aria-hidden="true"></span>
               </div>
               <div class="resume-cert-block">
-                <p style="font-weight:600;color:#ffffff;">NC II Certification</p>
-                <p class="resume-cert-note">[Exact qualification to be confirmed]</p>
+                <p style="font-weight:600;color:#ffffff;">Computer Systems Servicing (CSS) NC II</p>
+                <p class="resume-cert-note">TESDA National Certificate II</p>
               </div>
             </section>
           </div>
@@ -777,9 +777,11 @@ export function renderResumeView(main: HTMLElement): void {
             </div>
             <div class="resume-edu-list">
               <div>
-                <p class="resume-item-title">Padada Local Government Unit (LGU)</p>
-                <p class="resume-item-sub">On-the-Job Training – Senior High School</p>
-                <p class="resume-placeholder">[Dates and responsibilities to be added]</p>
+                <div class="resume-proj-top">
+                  <p class="resume-item-title">Padada Local Government Unit (LGU)</p>
+                  <span class="resume-proj-status">2023 (approx.)</span>
+                </div>
+                <p class="resume-item-sub">Encoder — On-the-Job Training (Senior High School)</p>
               </div>
             </div>
           </section>
@@ -791,8 +793,8 @@ export function renderResumeView(main: HTMLElement): void {
               <span class="resume-main-rule" aria-hidden="true"></span>
             </div>
             <ul class="resume-bullets" style="font-size:13px;line-height:1.45;">
-              <li>Academic awards received during Senior High School <span class="resume-placeholder">[Exact award titles to be added]</span></li>
-              <li>NC II Certification <span class="resume-placeholder">[Exact qualification to be confirmed]</span></li>
+              <li>With Honors – Senior High School</li>
+              <li>Computer Systems Servicing (CSS) NC II</li>
             </ul>
           </section>
         </div>
