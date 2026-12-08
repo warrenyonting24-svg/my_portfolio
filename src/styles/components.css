@@ -588,6 +588,35 @@
   gap: 12px;
 }
 
+.case-gallery-section {
+  padding: 44px 0;
+  border-bottom: 1px solid var(--outline);
+  display: grid;
+  gap: 24px;
+}
+
+.case-gallery-heading {
+  display: grid;
+  gap: 8px;
+}
+
+.case-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+
+.case-gallery .case-figure {
+  padding: 10px;
+}
+
+.case-gallery .case-figure-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: contain;
+}
+
 .case-details-grid {
   padding: 56px 0;
   border-bottom: 1px solid var(--outline);
@@ -807,6 +836,10 @@
     gap: 28px;
   }
 
+  .case-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .section-head-row {
     flex-direction: column;
     align-items: flex-start;
@@ -859,6 +892,10 @@
 
   .secondary-view {
     padding: 28px 20px 56px;
+  }
+
+  .case-gallery {
+    grid-template-columns: 1fr;
   }
 
   .resume-sheet,

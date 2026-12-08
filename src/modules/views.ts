@@ -466,6 +466,7 @@ export function renderProjectCaseStudy(
         <div class="case-hero-grid">
           <div style="display:grid;gap:14px;">
             <h1 class="t-display-xl">${project.title}</h1>
+            ${project.subtitle ? `<p class="t-headline-md">${project.subtitle}</p>` : ""}
             <p class="t-title-lg text-muted">${project.shortDesc}</p>
           </div>
           <div class="tag-row" style="justify-content:flex-start;">
@@ -479,7 +480,30 @@ export function renderProjectCaseStudy(
       </section>
 
       ${
-        project.image
+        project.gallery?.length
+          ? `
+        <section class="case-gallery-section" aria-labelledby="case-gallery-title">
+          <div class="case-gallery-heading">
+            <span class="eyebrow">Interface References</span>
+            <h2 id="case-gallery-title" class="t-headline-lg">Three Views of the Platform</h2>
+          </div>
+          <div class="case-gallery">
+            ${project.gallery
+              .map(
+                (slide) => `
+              <figure class="case-figure">
+                <div class="case-figure-frame">
+                  <img src="${slide.src}" alt="${slide.alt}" loading="lazy" decoding="async" />
+                </div>
+                <figcaption class="case-figure-caption">
+                  <span class="t-body-md text-muted">${slide.caption}</span>
+                </figcaption>
+              </figure>`,
+              )
+              .join("")}
+          </div>
+        </section>`
+          : project.image
           ? `
         <section style="padding:44px 0;border-bottom:1px solid var(--outline);">
           <figure class="case-figure">
@@ -528,12 +552,52 @@ export function renderProjectCaseStudy(
             </ul>
           </div>
 
+          ${
+            project.objectives?.length
+              ? `
+          <div style="display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--outline);">
+            <h3 class="t-title-md">Project Objectives</h3>
+            <ul class="case-list">
+              ${project.objectives.map((objective) => `<li class="t-body-md">${objective}</li>`).join("")}
+            </ul>
+          </div>`
+              : ""
+          }
+
+          ${
+            project.learning.length
+              ? `
           <div style="display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--outline);">
             <h3 class="t-title-md">Challenges &amp; Learning Experience</h3>
             <ul class="case-list">
               ${project.learning.map((l) => `<li class="t-body-md">${l}</li>`).join("")}
             </ul>
-          </div>
+          </div>`
+              : ""
+          }
+
+          ${
+            project.process?.length
+              ? `
+          <div style="display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--outline);">
+            <h3 class="t-title-md">Development Process &amp; Evidence</h3>
+            <p class="t-body-md text-muted">This summary is based on the supplied brief and screenshots; it is not a verified account of the original implementation process.</p>
+            <ol class="case-list">
+              ${project.process.map((step) => `<li class="t-body-md">${step}</li>`).join("")}
+            </ol>
+          </div>`
+              : ""
+          }
+
+          ${
+            project.technologyNote
+              ? `
+          <div style="display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--outline);">
+            <h3 class="t-title-md">Technologies</h3>
+            <p class="t-body-md text-muted">${project.technologyNote}</p>
+          </div>`
+              : ""
+          }
 
           <div style="display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--outline);">
             <h3 class="eyebrow">Project Links &amp; Notes</h3>

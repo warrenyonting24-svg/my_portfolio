@@ -1,12 +1,16 @@
 import grandviewImg from "../assets/images/grandview.webp";
 import studybuddyImg from "../assets/images/studybuddy.webp";
 import storeImg from "../assets/images/store-management.webp";
+import trabaholinkHomepageImg from "../assets/images/trabaholink-homepage.png";
+import trabaholinkAdminImg from "../assets/images/trabaholink-admin-dashboard.png";
+import trabaholinkLoginImg from "../assets/images/trabaholink-login.png";
 import warrenImg from "../assets/images/warren.webp";
 
 export interface ProjectItem {
-  id: "grandview" | "studybuddy" | "upass" | "store";
+  id: "grandview" | "studybuddy" | "upass" | "store" | "trabaholink";
   number: string;
   title: string;
+  subtitle?: string;
   status: string;
   shortDesc: string;
   overview: string;
@@ -14,11 +18,15 @@ export interface ProjectItem {
   intendedUsers: string;
   stack: string[];
   stackNote?: string;
+  technologyNote?: string;
   image?: string;
   imageAlt?: string;
   imageCaption?: string;
+  gallery?: GallerySlide[];
   featuresShown: string[];
   learning: string[];
+  objectives?: string[];
+  process?: string[];
   unavailableNote?: string;
 }
 
@@ -154,6 +162,74 @@ export const PROJECTS: ProjectItem[] = [
     ],
     unavailableNote: "I'm only describing the screen I can show. I haven't listed other unverified features here.",
   },
+  {
+    id: "trabaholink",
+    number: "05",
+    title: "TrabahoLink",
+    subtitle: "Public Employment Service Portal",
+    status: "Interface Showcase",
+    shortDesc:
+      "A web-based public employment and recruitment platform described for connecting local jobseekers, employers, and PESO Padada administrators.",
+    overview:
+      "The supplied project brief describes TrabahoLink as a centralized local recruitment platform for PESO Padada, Davao del Sur. Its stated aim is to make local opportunities more accessible and support PESO administrators in coordinating recruitment activity.",
+    problem:
+      "Local jobseekers, employers, and PESO staff need a clearer shared path for finding opportunities and coordinating recruitment information.",
+    intendedUsers: "Local jobseekers, employers, and PESO Padada administrators.",
+    stack: [],
+    stackNote:
+      "Not confirmed: TrabahoLink source files were not included with the supplied screenshots, so no framework, language, database, or integration is claimed.",
+    technologyNote:
+      "Not confirmed. The supplied brief and screenshots do not identify a framework, language, database, or integration.",
+    image: trabaholinkHomepageImg,
+    imageAlt: "TrabahoLink public homepage screenshot with local job search",
+    imageCaption:
+      "Figure 05.1 — Public-facing homepage reference for PESO Padada, with keyword and municipality search controls.",
+    gallery: [
+      {
+        id: "trabaholink",
+        title: "TrabahoLink — Public Homepage",
+        src: trabaholinkHomepageImg,
+        alt: "Public TrabahoLink homepage with job search, municipality selection, and registration actions",
+        caption:
+          "Public-facing interface reference — local job search by position or keyword, municipality selection, and registration entry points.",
+      },
+      {
+        id: "trabaholink-admin-dashboard",
+        title: "TrabahoLink — Super Admin Dashboard",
+        src: trabaholinkAdminImg,
+        alt: "TrabahoLink super admin dashboard screenshot with overview cards, role distribution, recruitment chart, and navigation",
+        caption:
+          "Administrative interface reference — overview, role distribution, recruitment activity, registered users, and management navigation. The displayed dashboard figures are sample screenshot values, not verified employment statistics.",
+      },
+      {
+        id: "trabaholink-login",
+        title: "TrabahoLink — Login Interface",
+        src: trabaholinkLoginImg,
+        alt: "TrabahoLink login screen with email and password fields, remember me, password recovery, and sign-up links",
+        caption:
+          "Authentication interface reference — email and password fields, remember-me option, password recovery, and sign-up link.",
+      },
+    ],
+    featuresShown: [
+      "Public homepage reference with job keyword search, municipality selection, and job-search and registration actions.",
+      "Authentication reference with email and password fields, remember me, forgot password, and registration links.",
+      "Super admin dashboard reference showing user and role information, recruitment activity, and navigation for PESO branches and platform management.",
+      "Dashboard metrics are values visible in the supplied screenshot only; they are not presented as verified real-world statistics. Screenshot content does not establish that each displayed module is implemented or functional.",
+    ],
+    learning: [],
+    objectives: [
+      "Make local employment opportunities easier to discover.",
+      "Bring jobseekers, employers, and PESO administrators into one recruitment workflow.",
+      "Support PESO oversight of job postings, employer accounts, applications, and recruitment activity, as described in the project brief.",
+    ],
+    process: [
+      "Start from the supplied local-employment goal and document its intended users and context.",
+      "Separate the supplied interface references into public discovery, account authentication, and administrative oversight.",
+      "Keep implementation claims limited to visible evidence until the TrabahoLink source code and behavior can be reviewed.",
+    ],
+    unavailableNote:
+      "Only the project description and three interface screenshots were supplied for this portfolio update. Source code, live deployment, project dates, and individual responsibilities were not available to verify.",
+  },
 ];
 
 export const SKILLS = [
@@ -254,5 +330,26 @@ export const GALLERY_SLIDES: GallerySlide[] = [
     alt: "Store Management System login screen",
     caption:
       "Store Management System — Desktop login screen with email, password, sign-up, and recovery options.",
+  },
+  {
+    id: "trabaholink",
+    title: "TrabahoLink — Public Homepage",
+    src: trabaholinkHomepageImg,
+    alt: "TrabahoLink public homepage with job search and municipality selection",
+    caption: "Public-facing job discovery interface reference for PESO Padada.",
+  },
+  {
+    id: "trabaholink-admin-dashboard",
+    title: "TrabahoLink — Super Admin Dashboard",
+    src: trabaholinkAdminImg,
+    alt: "TrabahoLink super admin dashboard overview",
+    caption: "Administrative dashboard reference; displayed figures are sample screenshot values.",
+  },
+  {
+    id: "trabaholink-login",
+    title: "TrabahoLink — Login Interface",
+    src: trabaholinkLoginImg,
+    alt: "TrabahoLink login interface with account sign-in fields",
+    caption: "Authentication interface reference with account recovery and registration links.",
   },
 ];
